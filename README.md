@@ -1,35 +1,27 @@
 # Auto USB Clicker Remap
 
-This project watches for a specific USB device and starts/stops a key remap script when it is inserted or removed.
+An event-driven AutoHotkey v2 script that automatically enables key remapping when a specific USB presentation clicker is plugged in, and disables it when unplugged.
 
-## Device target
+## Device Target
 
-- Vendor ID: `1919`
-- Product ID: `1919`
-- Match string: `VID_1919&PID_1919`
+- **Hardware ID:** `VID_1919&PID_1919`
 
-## Mapping
+## Key Mapping
 
-- Up -> PageUp
-- Down -> PageDown
+- `Up` -> `PageUp`
+- `Down` -> `PageDown`
 
-## Install
+## Requirements
 
-1. Install AutoHotkey from https://www.autohotkey.com/
-2. Open PowerShell in this folder.
-3. Run:
+- Windows 10 / 11
+- [AutoHotkey v2](https://www.autohotkey.com/)
 
-```powershell
-powershell -ExecutionPolicy Bypass -File .\watch-clicker.ps1
-```
+## Usage
 
-## Notes
+1. Run [`clicker-remap.ahk`](clicker-remap.ahk).
+2. *(Optional)* To start automatically with Windows, place a shortcut to [`clicker-remap.ahk`](clicker-remap.ahk) in your Startup folder (`Win + R` -> `shell:startup`).
 
-- This is a Windows-only script.
-- The watcher loops forever and checks every 2 seconds.
-- If the clicker is not connected, the remap script is stopped.
-- If the clicker is connected, the remap script is started.
+## Customization
 
-## Customize
-
-Update the `TargetMatch` in `watch-clicker.ps1` if your device ID differs and change the remap lines in `clicker-remap.ahk` if you want different keys.
+- **Target Device:** Modify `TargetPattern` in [`clicker-remap.ahk`](clicker-remap.ahk) if your device VID/PID differs.
+- **Key Mappings:** Modify the `RemapUp` and `RemapDown` functions in [`clicker-remap.ahk`](clicker-remap.ahk) to change the mapped keys.
